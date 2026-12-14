@@ -1,0 +1,47 @@
+{
+  "config_sha256": "45ac47a2d0a56ed59821b0d33599a7053848220c40e369eed404b7b356820d33",
+  "datasets_source_sha256": "aea7087a5c3963a68a9ad7a74152d215216f52d716143e4fb6feb34550a5c66e",
+  "split_source_sha256": "2ac6152fc2269b4211f759ec5147c979e54b62c72cdde6ab94d3330f798aa3ac",
+  "inputs": [
+    {
+      "dataset": "TEST_DATA_MIN",
+      "sha256_cluster": "93b7515bbb2615cf7c12c18ac2145bf78e623d669881d825980efac1935ea9f5",
+      "sha256_original": "d25a901b350a2d7fd700e23385bb534b79f855c5e32b0bf43caafc39e4de68d5",
+      "rows": 4563792,
+      "items": 773,
+      "first": "2023-07-10T00:00:00.000000000",
+      "last": "2023-08-19T23:50:00.000000000",
+      "train": 2074,
+      "vali": 518,
+      "test": 3312,
+      "start_test": 2592,
+      "test_point": "2023-07-28 00:00:00",
+      "freq": "10min",
+      "window_count": 81345,
+      "min_scale": 1e-08,
+      "all5_equal_1e_minus5_rows": 23129,
+      "raw_scaled_dataset_equal": true
+    },
+    {
+      "dataset": "TEST_DATA_HOUR",
+      "sha256_cluster": "77f605e8dd9c0f73e93e9ab58fbaa22e2bd5c11700e951ac59d802e4c429e5e2",
+      "sha256_original": "20fdf1a1d66cf33e266cc7c539997f7ac2e174ab9c291506328a4379a6570160",
+      "rows": 7939052,
+      "items": 517,
+      "first": "2021-11-18T04:00:00.000000000",
+      "last": "2023-08-19T23:00:00.000000000",
+      "train": 11844,
+      "vali": 2960,
+      "test": 552,
+      "start_test": 14804,
+      "test_point": "2023-07-28 00:00:00",
+      "freq": "1h",
+      "window_count": 8576,
+      "min_scale": 1e-08,
+      "all5_equal_1e_minus5_rows": 157886,
+      "raw_scaled_dataset_equal": true
+    }
+  ],
+  "unique_windows": 89921,
+  "common": 79
+}

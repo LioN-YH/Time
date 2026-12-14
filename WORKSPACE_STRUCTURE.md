@@ -528,3 +528,43 @@ TimeFuse/
 3. 新增长期数据产物、汇总 CSV/JSON、cluster/TSF cell 分析结果。
 4. 改变现有目录职责或结果口径，例如从 MAE-best 改为 MSE-best 作为默认表格来源。
 5. 清理中止实验半成品后，相关输出目录状态发生变化。
+
+## 2026-12-14 ViERA 论文误差诊断
+
+独立目录 `/data2/syh/Time/run_outputs/2026-12-14_visual_router_v2_viera_error_diagnosis/` 复用 6 月的两批测试集，仅用于解释已有实验结果。下列日志均在 `experiment_logs/` 下。
+
+- `2026-12-14_viera_recovery.md` 记录ViERA 原始时序、专家缓存与冻结基线恢复。raw、cache、timefuse 对齐 89,921 键，449,605 条专家记录的误差最大绝对差 5.69e−14 以内。
+- `2026-12-14_viera_metrics.md` 记录ViERA 同窗指标复算和尾部贡献。metrics.py 核对 27 万行 ViERA 和 9 万行 TimeFuse，75k 上两方法 MSE 为 182.771166 和 568.502401。
+- `2026-12-14_viera_replay.md` 记录ViERA 五专家及两套冻结路由交叉回放。replay 与 cross 保留 5,280 点精确回放、2×2 结果和门控敏感性。
+- `2026-12-14_viera_events.md` 记录ViERA 真实时刻还原与样本组成核查。3,180,367 个不同目标中，6 个各只出现一次的目标贡献 97.7451% 平方和，三次候选哈希复算无遗漏。
+- `2026-12-14_viera_report.md` 记录ViERA 论文诊断报告、图表与便携包验收。report.md、report.html、7 对 PNG/PDF 和 111 文件便携包已通过重绘与交叉核验。
+
+本次诊断的文件均位于以上外部独立目录。下表中的回放和事后分组只为核验和解释原结果，不能替代原训练、测试或正式消融。
+
+| 目录或文件 | 来源和用途 |
+| --- | --- |
+| `report.md`、`report.html`、`code_audit.md`、`reproduce.md` | 中文结论、原始链路、复跑与数据字典 |
+| `scripts/`、`raw/check_events.py`、`logs/` | 本次专用抽样重建、缓存恢复、指标、时间点、交叉冻结回放、制图、验收与打包脚本及进程记录 |
+| `cache/`、`raw/`、`timefuse/`、`replay/`、`cross/` | 从原始数据与既有缓存、权重、checkpoint 得到的局部副本、逐点聚合、线性层与专家回放、冻结交叉和门控敏感性；未重新提取视觉特征 |
+| `top_*.csv`、`error_contribution_by_*.csv`、`method_comparison.csv`、`gap_decomposition.csv`、`*.csv.gz` 及其他诊断表 | 两批独立排序、分组、按时间覆盖核查、同掩码敏感性及长尾对净差额的贡献 |
+| `cases/`、`figures/`、`verification.json`、`SHA256SUMS`、`ViERA_diagnosis.zip` | 窗口与逐步图源、7 组图、验收结果和可独立重画的便携包。全量诊断数组和逐点 Parquet 保留在外部目录 |
+
+## 2026-12-14 ViERA 论文小节与误差分布图
+
+独立输出目录 `/data2/syh/Time/run_outputs/2026-12-14_visual_router_v2_viera_thesis_section/` 只读复用同日误差诊断结果。`scripts/measure.py` 和 `scripts/figures.py` 重算贡献、同一时刻对照与相同窗口掩码比较并制图。`data/` 保存来源校验值、曲线坐标、案例序列和表格。`figures/` 保存三张双联图的 PNG、矢量 PDF。等比例截尾和排除单条序列仅作敏感性诊断。
+- `2026-12-14_viera_chapter_tail.md` 记录ViERA 两批尾部与同一时刻误差分解。75k 的 MSE 前三窗占绝对误差 3.85%、平方误差 97.75%，两批同一时刻的两条序列平方误差相差约 1837 倍。
+- `2026-12-14_viera_chapter_text.md` 记录ViERA 第四章误差分布小节与排版验收。三页中文初稿含三幅双联图、三张可编辑表，Word、PDF、Markdown 及便携包均已核查。
+
+上述小节输出目录中的 `ViERA_section.md` 是初稿源文件，`ViERA_section.docx` 和 `ViERA_section.pdf` 为三页可编辑稿和预览。`scripts/publish.py` 负责排版，`scripts/check.py` 按图表数据验收，`README.md` 说明复现和口径，`ViERA_section_bundle.zip` 为解压后可独立重绘的便携包。
+
+## 2026-12-14 ViERA 误差分析仓库资料
+
+[资料入口](experiment_summaries/visual_router_v2_round2/viera_error_analysis/README.md)位于 `experiment_summaries/visual_router_v2_round2/viera_error_analysis/`。此目录用于论文阅读与复算，保留原指标，截尾统计仅作事后诊断。
+
+| 子目录或文件 | 说明 |
+| --- | --- |
+| `report.md`、`code_audit.md`、`reproduce.md`、`sources.json` | 诊断报告、评价代码依据、数据字典和输入表散列 |
+| `windows/`、根目录的 CSV | 两批 90,000 窗的 ViERA 与 TimeFuse 误差、各自排名和分组、同窗方法比较、贡献与敏感性分析 |
+| `cases/`、`raw/`、`cache/`、`cross/`、`replay/`、`timefuse/` | 匿名案例、时间点、缓存检查摘要、冻结回放与门控统计。仅含轻量证据，完整原始数据、预测缓存和模型均保留在原服务器 |
+| `figures/`、`thesis/`、`scripts/` | 诊断插图、论文小节 Markdown 及图表数据、导出和独立核算及重绘脚本 |
+- `2026-12-14_viera_web_evidence.md` 记录ViERA 论文关键数据与分析的仓库整理和复核。36 个 CSV 分片覆盖 90,000 窗，7 个案例通过逐步复算，三幅论文图独立重绘一致。

@@ -1,0 +1,7 @@
+by,L,M,common,total_variation
+dataset_name,2,2,2,0.00289333333333337
+dataset_name+item_id,1290,1246,1246,0.11644
+dataset_name+item_id+channel_id,6315,4822,4762,0.266653333333333
+channel_id,5,5,5,0.0128266666666667
+group_name,8,8,8,0.0126266666666667
+oracle_model,5,5,5,0.00897333333333335

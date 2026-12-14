@@ -1,0 +1,9 @@
+sample_set,mask,n,mse_sum_fraction,max_abs_weight_delta,n_argmax_mismatch
+pilot_test,all,75000,1.0,1.6785187935131063e-06,0
+pilot_test,max_equals_one,33,0.6833843657193812,8.524989603131417e-10,0
+pilot_test,one_hot,13,0.6811407215990979,3.246061935298948e-46,0
+pilot_test,patchtst_one_hot,11,0.6811407144143539,1.1287015461579063e-47,0
+round2_test_expanded,all,15000,1.0,8.482987007285558e-07,0
+round2_test_expanded,max_equals_one,5,0.06189417775535593,2.9965363523842825e-11,0
+round2_test_expanded,one_hot,0,0.0,0.0,0
+round2_test_expanded,patchtst_one_hot,0,0.0,0.0,0
